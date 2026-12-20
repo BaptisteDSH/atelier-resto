@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier resto</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8cd5c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Atelier resto">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cabin:wght@400;700&family=Figtree:wght@400;700&family=Karla:wght@400;700&family=Limelight&family=Oswald:wght@400;600&family=Yellowtail&family=Dela+Gothic+One&family=Lilita+One&family=Marcellus&family=Mulish:wght@400;700&family=Nunito+Sans:wght@400;700&family=Work+Sans:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1530);--pl:light-dark(#eef0f7,#1a2447);--ink:light-dark(#111d45,#eef1fb);--mu:light-dark(#4a5375,#b3bddd);--li:light-dark(#c9cede,#3a4670);--ac:#c8321c;--ok:light-dark(#22662e,#8fd69a);--er:light-dark(#a52513,#ffa08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}a{color:inherit}
+button,.bt{font:700 17px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;min-height:48px;padding:10px 18px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.f{background:var(--ac);border-color:var(--ac);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}button.t{border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+input,select,textarea{font:16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--mu);background:var(--bg);color:var(--ink);border-radius:0}
+input[type=color]{width:100%;cursor:pointer}input[type=checkbox]{width:26px;min-height:26px;height:26px;flex:none;accent-color:var(--ac)}label{font-weight:700;display:block}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ck input{margin:0}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:860px;margin:auto;padding-inline:max(4vw,16px)}.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.m{color:var(--mu);font-size:15.5px}.err{color:var(--er)}[hidden]{display:none!important}
+.al{background:var(--pl);padding:14px 16px}.al ul{margin:4px 0 0;padding-left:1.2em}.s{display:grid;gap:14px;margin-top:26px}.s h3{font-size:21px}.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+summary{font-weight:700;cursor:pointer;padding-block:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:#f8cd5c;color:#111d45}.top .w{padding-block:18px 26px}.top .r{justify-content:space-between}.top h1{font-size:30px}.top button:not(.f){color:#111d45;border-color:#111d45}
+#ajout{margin-top:16px}#ajout h2{font-size:clamp(24px,5vw,34px);margin-bottom:14px}.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}.lg input{background:#fff;color:#111d45;border-color:#111d45}.lg input::placeholder{color:#555e7c}
+</style>
+<div id="accueil"><header class="top"><div class="w"><div class="r"><h1>Atelier resto</h1><button id="regB">Réglages</button></div>
+<form id="ajout"><h2>Pour quels restaurants veux-tu un site ?</h2><div id="lignes"></div><div class="r"><button type="button" id="plus">Ajouter une ligne</button><button class="f" id="go">Lancer la recherche</button><button type="button" id="stop" hidden>Arrêter</button></div></form><p id="info" role="status" style="font-weight:700;margin-top:10px"></p></div></header>
+<style>
+.gr{margin-top:30px}.gr h2{font-size:22px}.gr ul{list-style:none;margin:12px 0 0;padding:0}.gr li button{width:100%;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;text-align:left;border:0;border-top:1.5px solid var(--li);padding:12px 4px;font-weight:400;justify-content:stretch}.gr li button:hover{background:var(--pl)}.v{height:60px;display:grid;place-items:center;overflow:hidden}.v img{width:100%;height:100%;object-fit:cover;display:block}.gr b{display:block;overflow-wrap:anywhere;font-size:18px}.gr span{font-size:15.5px;color:var(--mu)}.gr span.err{color:var(--er)}.gr i{font-style:normal;font-weight:700;white-space:nowrap}
+@media(max-width:480px){.gr li button{grid-template-columns:84px minmax(0,1fr)}.gr i{display:none}}
+</style>
+<main class="w" style="padding-bottom:60px"><p class="m" id="cpt" role="status" style="margin-top:24px"></p><div id="liste"></div><section id="heb" class="s al" style="margin-top:34px" hidden><h3>Mettre les maquettes en ligne</h3><p>Un seul fichier contient toutes tes maquettes. Dépose-le dans Cloudflare Pages depuis un ordinateur, puis colle l’adresse obtenue dans Réglages.</p><div class="r"><button id="zip">Télécharger les maquettes</button></div><p id="zm" class="m" role="status"></p></section></main></div>
+<style>
+.et{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-block:18px}.et button{padding:8px 4px;border:0;border-bottom:5px solid var(--li);flex-direction:column;gap:2px;font-size:16px}.et small{font-weight:400;font-size:13px;color:var(--mu)}.et button.ok{border-color:var(--ok)}.et button.ok small{color:var(--ok)}.et button[aria-current=step]{background:var(--ink);color:var(--bg)}.et button[aria-current=step] small{color:var(--bg)}
+#fiche h2{font-size:clamp(27px,5vw,40px);overflow-wrap:anywhere}#pan>h3:first-child,#pan .q{font:400 25px/1.15 "Dela Gothic One",sans-serif;margin:0 0 6px}
+.suite{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--li);padding-block:12px;margin-top:28px}.suite button{width:100%}
+.jo{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 10px;align-items:center}.jo label{display:contents}.jo input{margin:0}
+.dz{border:2px dashed var(--mu);padding:20px 16px;display:grid;gap:10px;justify-items:start}.dz.su{background:var(--pl)}.dz input{display:block}
+.ca h4{font:400 19px/1.2 "Dela Gothic One",sans-serif;margin:20px 0 4px}.ca ul{list-style:none;margin:0;padding:0}.ca li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:8px 0;border-top:1.5px solid var(--li)}.ca small{color:var(--mu);grid-column:1;font-size:15px}
+#vig img{width:100%;max-width:560px;display:block}.ph{display:flex;flex-wrap:wrap;gap:10px}.ph div{width:130px}.ph img{width:130px;height:98px;object-fit:cover;display:block}
+#fiche.large{max-width:1640px}.ps{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}.ps li{color:var(--mu)}.ps .en{color:var(--ink);font-weight:700}.ps .ok{color:var(--ok)}.ps .ok::before{content:"✓ "}
+.edi{display:grid;grid-template-columns:370px minmax(0,1fr);gap:22px;align-items:start}.vz{position:sticky;top:10px}.vz>.r{margin-bottom:8px}.vz button{min-height:44px;padding:8px 14px;font-size:16px}#cadre{width:100%;height:calc(100vh - 152px);min-height:480px;border:1.5px solid var(--li);background:#fff;display:block;margin-inline:auto;transition:max-width .3s}
+.pa{display:grid;gap:26px}.pa h3{font-size:20px;margin-bottom:10px}.pa textarea{min-height:84px}.su{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.su button{min-height:38px;padding:5px 11px;font-size:15px;font-weight:500;border-width:1.5px}
+.mi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mi button{flex-direction:column;gap:6px;padding:6px;font-size:13.5px;font-weight:500;border:2px solid var(--li)}.mi svg{width:100%;height:auto;display:block}[aria-pressed=true]{border-color:var(--ac)!important;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.li3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.li3 button{padding:8px 4px;border:2px solid var(--li);font-size:15.5px}.co{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.co button{padding:0;height:46px;min-height:0;border:2px solid var(--li);overflow:hidden;display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr}.co i{height:100%;display:block}.po{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.po button{padding:6px 8px;min-height:54px;border:2px solid var(--li);font-weight:400;font-size:21px;line-height:1.05;overflow:hidden;white-space:nowrap}
+.se li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px;align-items:center;border-top:1.5px solid var(--li);padding:4px 0}.se{list-style:none;margin:0;padding:0}.se button{min-height:40px;min-width:40px;padding:0 10px;border:0;font-size:15px}.se .no span{color:var(--mu);text-decoration:line-through}
+#ch{max-width:940px}.gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}.gp button{padding:0;display:block;border:3px solid #0000;text-align:left;font-size:14px;font-weight:500;min-height:0}.gp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.gp span{display:block;padding:4px}
+.pt{display:grid;gap:10px}.pt p b{display:block}
+@media(max-width:980px){.edi{grid-template-columns:minmax(0,1fr)}.vz{position:relative;top:0;order:-1}#cadre{height:72vh}#tele{display:none}}
+</style>
+<main class="w" id="fiche" style="padding-block:14px 0" hidden></main>
+<style>dialog{border:0;padding:24px;max-width:640px;width:calc(100% - 24px);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog h2{font-size:28px}</style>
+<dialog id="reg" aria-labelledby="regT"><h2 id="regT">Réglages</h2><div class="s"><h3>Qui envoie les emails</h3><div class="ch">
+<label for="r_nom">Ton nom<input id="r_nom"></label><label for="r_email">Email de réponse<input id="r_email" type="email"></label><label for="r_siret">SIRET<input id="r_siret" inputmode="numeric"></label>
+<label for="r_adresse">Adresse professionnelle<input id="r_adresse"></label></div></div><div class="s"><h3>Ton offre</h3><div class="ch"><label for="r_prix">Création, en €<input id="r_prix" inputmode="decimal"></label><label for="r_mois">Abonnement, en € par mois<input id="r_mois" inputmode="decimal"></label></div>
+<label for="r_stripe">Lien de paiement Stripe, facultatif<input id="r_stripe" type="url" placeholder="https://buy.stripe.com/…"></label></div><div class="s"><h3>Hébergement des maquettes</h3><label for="r_base">Adresse Cloudflare Pages<input id="r_base" type="url" placeholder="https://mes-maquettes.pages.dev"></label>
+<p class="m" id="gmZ">Les emails partent du Gmail connecté à Claude. Si c’est celui de ton travail, utilise « Copier l’email » et envoie depuis ta boîte perso.</p></div>
+<div class="s" id="cleZ" hidden><h3>Claude</h3><label for="r_cle">Clé API Claude<input id="r_cle" type="password" autocomplete="off" placeholder="sk-ant-…"></label><p class="m">Elle sert à la recherche et aux modifications, et reste dans ce navigateur. L’usage est facturé sur ton compte API, séparé de ton abonnement Claude. Fixe-y une limite de dépense.</p></div>
+<div class="s"><h3>Sauvegarde</h3><p class="m">Pour passer tes restaurants d’un appareil à l’autre.</p><div class="r"><button id="expo">Exporter mes fiches</button></div><label for="impo">Importer une sauvegarde<input type="file" id="impo" accept="application/json,.json"></label></div>
+<p id="r_m" class="err" role="status"></p><div class="r" style="margin-top:14px"><button class="f" id="r_ok">Enregistrer</button><button id="r_x">Fermer</button></div></dialog>
+<dialog id="ev" aria-labelledby="ev_t"><h2 id="ev_t"></h2><div id="ev_d" class="s" style="gap:6px;margin-top:14px"></div><p class="m" style="margin-top:12px">Il part tout de suite, depuis le Gmail connecté à Claude.</p><p id="ev_m" class="err" role="status"></p><div class="r" style="margin-top:16px"><button class="f" id="ev_ok">Envoyer maintenant</button><button id="ev_x">Annuler</button></div></dialog>
+<dialog id="ch" aria-labelledby="ch_t"><div class="r" style="justify-content:space-between"><h2 id="ch_t"></h2><button id="ch_x">Fermer</button></div><div id="ch_c"></div></dialog>
+<script src="local.js"></script><script src="site.js"></script><script src="app.js"></script>
+<script src="jszip.min.js" defer></script><script src="pdf.min.js" defer></script>
+</body></html>
